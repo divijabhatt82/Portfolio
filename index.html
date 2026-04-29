@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0d0d0d;color:white;}
+
+/* MATRIX */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #222;
+}
+header h1{color:#00ffcc;}
+nav a{color:white;margin-left:20px;text-decoration:none;}
+nav a:hover{color:#00ffcc;}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hero h1{
+  font-size:55px;
+  margin-bottom:20px;
+}
+.hero p{
+  color:#ccc;
+  max-width:600px;
+  margin:auto;
+  line-height:1.6;
+}
+.hero span{color:#00ffcc;font-weight:bold;}
+
+.hero-buttons{margin-top:25px;}
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  margin:10px;
+  background:#00ffcc;
+  color:black;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.btn.outline{
+  background:transparent;
+  border:2px solid #00ffcc;
+  color:#00ffcc;
+}
+
+/* SECTION */
+.section-title{
+  text-align:center;
+  font-size:28px;
+  color:#00ffcc;
+  margin:30px 0;
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+  max-width:800px;
+  padding:30px;
+  
+  background:rgba(0,0,0,0.6);  /* black transparent */
+  border-radius:15px;
+
+  backdrop-filter: blur(8px);  /* glass effect */
+  border:1px solid rgba(0,255,204,0.3);
+}
+
+.intro-box{
+  max-width:800px;
+  margin:20px auto;
+  padding:25px;
+  border-radius:15px;
+  background:#111;
+  border:1px solid #00ffcc;
+}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:30px;
+}
+.project-img{
+  width:100%;
+  height:180px;      /* sab images same height */
+  object-fit:cover;  /* crop karke fit karega */
+  border-radius:10px;
+  margin-bottom:10px;
+}
+.card{
+  background:#111;
+  padding:15px;
+  border-radius:10px;
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.kathak-text{
+  max-width:700px;
+  margin:10px auto 30px;
+  color:#ccc;
+  line-height:1.7;
+  font-size:15px;
+}
+.card h3{
+  margin:10px 0 5px;
+}
+
+.card p{
+  font-size:14px;
+  color:#ccc;
+}
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:30px;
+}
+.card{
+  background:#111;
+  padding:20px;
+  border-radius:10px;
+}
+.card:hover{
+  border:1px solid #00ffcc;
+}
+.contact-links{
+  display: flex;
+  justify-content: center;   /* center horizontally */
+  align-items: center;
+  gap: 15px;                /* buttons ke beech gap */
+  flex-wrap: wrap;          /* mobile pe adjust ho jaye */
+}
+/* HOBBIES */
+#hobbies{text-align:center;padding:40px;}
+.hobby-container{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+.insta-card{
+  width:280px;
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+}
+.insta-header{
+  display:flex;
+  align-items:center;
+  padding:10px;
+}
+.dp{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  margin-right:10px;
+}
+.post-img, .post-video{
+  width:100%;
+  object-fit:cover;
+}
+.post-img{height:300px;}
+.post-video{height:400px;}
+
+.insta-actions{
+  display:flex;
+  padding:10px;
+  font-size:20px;
+}
+.insta-actions span{margin-right:15px;cursor:pointer;}
+.save{margin-left:auto;}
+
+.likes{padding:0 10px;font-weight:bold;}
+.caption{padding:5px 10px;}
+
+/* WORK */
+.work-with-me{text-align:center;padding:40px;}
+
+.circle{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  border:3px solid #00ffcc;
+  box-shadow:0 0 25px #00ffcc, 0 0 50px #00ffcc;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  margin:20px auto;
+}
+.circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;        /* best look */
+  object-position:center;  /* face center */
+}
+
+/* CONTACT */
+.contact-box{text-align:center;}
+.contact-links a{
+  display:inline-block;
+  margin:10px;
+  padding:10px 18px;
+  background:#00ffcc;
+  color:black;
+  text-decoration:none;
+  border-radius:6px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero h1{font-size:35px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+  <h1>CyberSec</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#hobbies">Hobbies</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Divija Nandan Bhatt</h1>
+    <p>
+  I am a <span>Cyber Security Analyst</span> passionate about ethical hacking, 
+  network security, and protecting digital systems. I specialize in vulnerability 
+  assessment, penetration testing, and building secure applications that defend 
+  against real-world cyber threats while ensuring data integrity and system reliability.
+</p>
+
+    <div class="hero-buttons">
+      <a href="#projects" class="btn">View Projects</a>
+      <a href="resume.pdf" class="btn outline">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="about">
+  <h2 class="section-title">Introduction</h2>
+ <div class="intro-box">
+  <p>
+  I am a <span>Cyber Security Analyst</span> with a deep passion for 
+  <b>ethical hacking, network security, and safeguarding digital ecosystems</b>. 
+  I specialize in identifying vulnerabilities, performing penetration testing, 
+  and developing secure, resilient applications that can withstand modern cyber threats.
+  <br><br>
+  With a strong focus on continuous learning and real-world problem solving, 
+  I aim to protect systems, secure data, and contribute to building a 
+  <b>safe and trustworthy digital environment</b>.
+</p>
+</div>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+
+  <div class="projects">
+
+    <!-- PROJECT 1 -->
+    <div class="card">
+      <img src="images/vuln.jpg" class="project-img">
+
+      <h3>🔍 Vulnerability Scanner</h3>
+      <p>
+        A tool designed to scan websites and detect security vulnerabilities 
+        such as XSS and SQL Injection. It helps in identifying weak points 
+        in web applications.
+      </p>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="card">
+      <img src="images/password.jpg" class="project-img">
+
+      <h3>🔐 Password Cracker</h3>
+      <p>
+        A demo cybersecurity project to understand password strength, 
+        encryption techniques, and brute-force attacks used in real-world hacking.
+      </p>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="card">
+      <img src="images/phishing.jpg" class="project-img">
+
+      <h3>🛡️ Phishing Detection</h3>
+      <p>
+        This system detects phishing websites using pattern analysis and 
+        URL inspection to protect users from fake and harmful websites.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+  <h2 class="section-title">Echoes of Ghunghroo</h2>
+  <p class="kathak-text">
+Kathak is not just a dance for me, it is a form of expression that connects rhythm with emotions. 
+Through graceful movements, storytelling, and intricate footwork, I find balance between discipline and creativity. 
+It reflects my personality — focused, expressive, and dedicated — just like my journey in cybersecurity.
+</p>
+  <div class="hobby-container">
+
+    <div class="insta-card">
+      <div class="insta-header">
+        <img src="images/kathak.jpeg" class="dp">
+        <span>@kathak_artist</span>
+      </div>
+      <img src="images/kathak.jpeg" class="post-img">
+    
+<div class="insta-actions">
+    <span class="likeBtn">🤍</span>
+    <span class="commentBtn">💬</span>
+    <span>➤</span>
+    <span class="save">🔖</span>
+  </div>
+
+  <div class="likes">
+    <span class="likeCount">120</span> likes
+  </div>
+
+  <div class="caption">
+    <b>@kathak_artist</b>Twirl like nobody's watching. 🌟
+  </div>
+
+  <div class="commentBox" style="display:none;padding:10px;">
+    <input type="text" placeholder="Add comment..." style="width:100%;">
+  </div>
+</div>
+
+    <div class="insta-card">
+      <div class="insta-header">
+        <img src="images/kathak.jpeg" class="dp">
+        <span>@kathak_artist</span>
+      </div>
+      
+      <video class="post-video" controls autoplay muted loop>
+        <source src="images/vidkat.mp4"></video>
+        <div class="insta-actions">
+    <span class="likeBtn">🤍</span>
+    <span class="commentBtn">💬</span>
+    <span>➤</span>
+    <span class="save">🔖</span>
+  </div>
+
+  <div class="likes">
+    <span class="likeCount">120</span> likes
+  </div>
+
+  <div class="caption">
+    <b>@kathak_artist</b> Dance vibes ✨
+  </div>
+
+  <div class="commentBox" style="display:none;padding:10px;">
+    <input type="text" placeholder="Add comment..." style="width:100%;">
+  </div>
+
+      
+    </div>
+
+</section>
+
+<!-- WORK -->
+<section class="work-with-me">
+  <h2>Work With Me</h2>
+  <div class="circle">
+    <img src="images/divu.jpeg">
+  </div>
+  <p>Let’s collaborate on cybersecurity projects and ideas.</p>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-links">
+
+  <a href="mailto:divijabhatt82@gmail.com">
+    📧 Email
+  </a>
+
+  <a href="https://github.com/divijabhatt82" target="_blank">
+    💻 GitHub
+  </a>
+
+  <a href="https://www.linkedin.com/in/divija-bhatt" target="_blank">
+    🔗 LinkedIn
+  </a>
+
+</div>
+
+<script>
+// MATRIX EFFECT
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function draw(){
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#00ffcc";
+  ctx.font = fontSize + "px monospace";
+
+  drops.forEach((y, i)=>{
+    const text = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text, i*fontSize, y);
+
+    if(y > canvas.height && Math.random()>0.975){
+      drops[i]=0;
+    }
+    drops[i]+=fontSize;
+  });
+}
+
+setInterval(draw, 50);
+document.querySelectorAll(".insta-card").forEach(card => {
+  let likeBtn = card.querySelector(".likeBtn");
+  let likeCount = card.querySelector(".likeCount");
+  let commentBtn = card.querySelector(".commentBtn");
+  let commentBox = card.querySelector(".commentBox");
+
+  let liked = false;
+
+  likeBtn.onclick = () => {
+    liked = !liked;
+    likeBtn.textContent = liked ? "❤️" : "🤍";
+    likeCount.textContent = liked 
+      ? +likeCount.textContent + 1 
+      : +likeCount.textContent - 1;
+  };
+
+  commentBtn.onclick = () => {
+    commentBox.style.display =
+      commentBox.style.display === "none" ? "block" : "none";
+  };
+});
+if(likeBtn){
+  likeBtn.onclick = () => {
+    liked = !liked;
+    likeBtn.textContent = liked ? "❤️" : "🤍";
+    likeCount.textContent = liked 
+      ? +likeCount.textContent + 1 
+      : +likeCount.textContent - 1;
+  };
+}
+
+if(commentBtn){
+  commentBtn.onclick = () => {
+    commentBox.style.display =
+      commentBox.style.display === "none" ? "block" : "none";
+  };
+}
+</script>
+
+</body>
+</html>
